@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eng/ Oufaa — Biomedical & Medical Equipment Question Bank</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cairo (for clean Arabic explanations) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --med-cyan: #00b4d8;
+      --med-emerald: #10b981;
+      --med-navy: #0f172a;
+      --med-slate: #1e293b;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ar-text {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      direction: rtl;
+    }
+    /* Animations */
+    .fade-in {
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Live ECG Heartbeat Sweep */
+    @keyframes ecgDraw {
+      0% { stroke-dashoffset: 1200; opacity: 0.3; }
+      40% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.85; }
+    }
+    .ecg-path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: ecgDraw 4.2s linear infinite;
+    }
+    /* Floating Medical Icons */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-4deg); }
+    }
+    .float-icon-1 { animation: floatSlow 6s ease-in-out infinite; }
+    .float-icon-2 { animation: floatReverse 7.5s ease-in-out infinite; }
+    .float-icon-3 { animation: floatSlow 8.5s ease-in-out infinite 0.5s; }
+    .float-icon-4 { animation: floatReverse 6.5s ease-in-out infinite 1s; }
+    /* Glowing Pulse Ring on Badge */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid var(--med-cyan);
+      animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    /* Button Glow */
+    @keyframes btnGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(0, 180, 216, 0.35), 0 8px 20px rgba(15, 23, 42, 0.25); }
+      50% { box-shadow: 0 0 28px rgba(16, 185, 129, 0.55), 0 10px 26px rgba(15, 23, 42, 0.35); }
+    }
+    .start-glow {
+      animation: btnGlow 2.8s ease-in-out infinite;
+    }
+    /* Tiny Heartbeat in Footer */
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.25); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+    }
+    .heartbeat-icon {
+      animation: heartBeat 1.6s ease-in-out infinite;
+    }
+    /* Progress Bar Moving Dot */
+    @keyframes dotPulse {
+      0%, 100% { transform: translate(50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      50% { transform: translate(50%, -50%) scale(1.25); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+    .progress-dot {
+      animation: dotPulse 1.5s infinite;
+    }
+    /* Grid Pattern for Medical Monitor Hero */
+    .monitor-grid {
+      background-image:
+        linear-gradient(rgba(0, 180, 216, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 180, 216, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:not(:disabled):hover {
+      border-color: #00b4d8;
+      background-color: #ecfeff;
+      transform: translateX(2px);
+    }
+    .option-btn:not(:disabled):active {
+      transform: scale(0.99);
+    }
+    /* Explanation reveal */
+    @keyframes expandIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .exp-reveal {
+      animation: expandIn 0.28s ease-out forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================
+       1. ENTRY / WELCOME SCREEN
+       ========================= -->
+  <main id="welcome-screen" class="flex-1 flex items-center justify-center p-3 sm:p-6 bg-slate-950 relative overflow-hidden">
+    <!-- Ambient Background Glows -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Floating Medical Equipment SVG Icons (Background) -->
+    <div class="hidden md:block pointer-events-none absolute inset-0 overflow-hidden opacity-20">
+      <!-- X-ray Icon -->
+      <svg class="float-icon-1 absolute top-14 left-12 w-16 h-16 text-cyan-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M8 7c2 1 6 1 8 0M7 11c3 1.5 7 1.5 10 0M8 15c2 1 6 1 8 0M9 19c1.5.8 4.5.8 6 0"/>
+      </svg>
+      <!-- Defibrillator Lightning -->
+      <svg class="float-icon-2 absolute top-20 right-16 w-14 h-14 text-emerald-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>
+      <!-- Ultrasound Waves -->
+      <svg class="float-icon-3 absolute bottom-20 left-20 w-16 h-16 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 16.5a5 5 0 017 0M6 14a8.5 8.5 0 0112 0M3.5 11.5a12 12 0 0117 0M12 19h.01"/>
+      </svg>
+      <!-- Pulse / Heart -->
+      <svg class="float-icon-4 absolute bottom-24 right-20 w-16 h-16 text-rose-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+    </div>
+
+    <div class="w-full max-w-2xl bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-700/80 overflow-hidden fade-in relative z-10">
+      <!-- Top Medical Monitor Banner -->
+      <div class="monitor-grid bg-gradient-to-br from-slate-950 via-[#0b1f33] to-slate-900 px-6 py-10 sm:px-10 text-center text-white relative overflow-hidden border-b border-cyan-500/20">
+        <!-- Live Animated ECG Waveform Background -->
+        <svg class="absolute inset-x-0 bottom-2 w-full h-20 opacity-70 pointer-events-none" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path class="ecg-path" d="M0,70 L180,70 L205,60 L225,70 L255,70 L270,92 L290,18 L312,102 L330,70 L360,70 L390,52 L420,70 L640,70 L665,60 L685,70 L715,70 L730,92 L750,18 L772,102 L790,70 L820,70 L850,52 L880,70 L1200,70" fill="none" stroke="#00b4d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Glowing Badge -->
+        <div class="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 text-xs font-extrabold tracking-widest uppercase mb-5 pulse-ring">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>Eng/ Oufaa</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white drop-shadow">
+          Medical Instrumentation &amp; Biomedical Equipment
+        </h1>
+        <p class="ar-text mt-3 text-cyan-200/90 text-sm sm:text-base max-w-lg mx-auto font-semibold">
+          بنك أسئلة الأجهزة الطبية — شامل X-ray, Ultrasound, ECG, Defibrillator, Anesthesia, Electrosurgery
+        </p>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 sm:p-8 text-slate-100">
+        <!-- Quick Stats Pills -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-6">
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 sm:p-4 text-center border border-slate-700">
+            <div class="text-xl sm:text-3xl font-extrabold text-cyan-400">124</div>
+            <div class="text-[11px] sm:text-xs font-semibold text-slate-400 mt-1">MCQ</div>
+          </div>
+          <div class="bg-slate-800/80 rounded-2xl p-3.5 sm:p-4 text-center border border-slate-700">
+            <div class="text-xl sm:text-3xl font-extrabold text-sky-400">15</div>
+            <div class="text-[11px] sm:text-xs font-semibold text-slate-400 mt-1">True / False</div>
+          </div>
+          <div class="bg-emerald-500/10 rounded-2xl p-3.5 sm:p-4 text-center border border-emerald-500/30">
+            <div class="text-xl sm:text-3xl font-extrabold text-emerald-400">139</div>
+            <div class="text-[11px] sm:text-xs font-semibold text-emerald-300 mt-1">Total Questions</div>
+          </div>
+        </div>
+
+        <!-- Interactive Topic Badges -->
+        <div class="flex flex-wrap justify-center gap-2 mb-7">
+          <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-cyan-300">☢️ X-ray</span>
+          <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-sky-300">📡 Ultrasound</span>
+          <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-rose-300">💓 ECG</span>
+          <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300">⚡ Defibrillator</span>
+          <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300">💨 Anesthesia</span>
+          <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-purple-300">🔥 Electrosurgery</span>
+          <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-teal-300">🩸 Pulse Oximetry</span>
+        </div>
+
+        <!-- Direct Start Button (NO name field) -->
+        <button id="start-btn" class="start-glow w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#00b4d8] via-teal-500 to-emerald-500 hover:brightness-110 text-slate-950 font-extrabold text-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2.5 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4"/>
+          </svg>
+          <span>Start Exam</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================
+       2. EXAM INTERFACE
+       ========================= -->
+  <div id="exam-screen" class="hidden flex-1 flex flex-col">
+
+    <!-- Live Sticky Top Status Bar -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-cyan-500/20 shadow-lg text-white">
+      <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3">
+        <!-- Row 1: Brand + Live Stats Badges + Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#00b4d8] to-emerald-500 text-slate-950 text-xs font-extrabold tracking-wide">Eng/ Oufaa</span>
+            <span class="hidden sm:inline text-sm font-bold text-slate-100">Medical Instrumentation Exam</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700">
+              Answered: <span id="stat-answered" class="font-bold text-cyan-400">0</span>/<span id="stat-total">139</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              <span id="stat-percent" class="font-bold">0%</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              ✓ <span id="stat-right" class="font-bold">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">
+              ✗ <span id="stat-wrong" class="font-bold">0</span>
+            </span>
+            <button id="reset-btn" title="Reset Exam" class="px-2.5 py-1 rounded-full bg-slate-700 hover:bg-rose-600 text-white text-xs font-semibold transition-colors cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Glowing Progress Bar with Moving ECG Dot -->
+        <div class="relative w-full h-2.5 bg-slate-800 rounded-full overflow-visible mb-2.5 border border-slate-700/80">
+          <div id="progress-bar" class="relative h-full rounded-full bg-gradient-to-r from-[#00b4d8] via-teal-400 to-emerald-400 transition-all duration-300" style="width: 0%;">
+            <span class="progress-dot absolute right-0 top-1/2 w-3 h-3 rounded-full bg-emerald-300 border-2 border-slate-900"></span>
+          </div>
+        </div>
+
+        <!-- Row 2: Filter / Section Tabs (Arabic labels) -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 ar-text">
+            <button data-filter="all" class="filter-tab px-3 py-1 rounded-xl text-xs font-bold bg-[#00b4d8] text-slate-950 cursor-pointer transition-all">
+              الكل (139)
+            </button>
+            <button data-filter="mcq" class="filter-tab px-3 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer transition-all">
+              اختياري فقط (124)
+            </button>
+            <button data-filter="tf" class="filter-tab px-3 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer transition-all">
+              صح وغلط فقط (15)
+            </button>
+            <button data-filter="wrong" id="tab-wrong" class="filter-tab px-3 py-1 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 border border-rose-500/40 cursor-pointer transition-all hidden">
+              الأخطاء (<span id="tab-wrong-count">0</span>)
+            </button>
+          </div>
+
+          <button id="show-results-btn" class="px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer transition-colors">
+            Results Summary
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Questions Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6">
+      <div id="questions-container" class="space-y-4"></div>
+
+      <!-- Final Results Panel with Animated Circular Progress Ring -->
+      <section id="results-panel" class="hidden mt-10 bg-slate-900 text-white rounded-3xl shadow-2xl border border-slate-700 overflow-hidden fade-in">
+        <div id="results-header" class="p-6 sm:p-8 text-center bg-gradient-to-br from-slate-950 via-[#0b1f33] to-slate-900 border-b border-cyan-500/20">
+          <div class="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-2">Eng/ Oufaa • Final Report</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-5">Exam Results Summary</h2>
+
+          <!-- Circular Progress Ring -->
+          <div class="relative w-36 h-36 mx-auto mb-4">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#1e293b" stroke-width="10"/>
+              <circle id="res-ring-circle" cx="60" cy="60" r="52" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round"
+                stroke-dasharray="326.73" stroke-dashoffset="326.73" style="transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="res-percent" class="text-3xl font-extrabold text-white">0%</span>
+              <span class="text-[11px] font-semibold text-slate-400">SCORE</span>
+            </div>
+          </div>
+
+          <div id="results-status-badge" class="ar-text inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-cyan-500/15 border border-cyan-400/30 text-cyan-200">
+            لسه ما بدأتش الامتحان!
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+            <div class="bg-emerald-500/10 rounded-2xl p-4 text-center border border-emerald-500/30">
+              <div id="res-right" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0</div>
+              <div class="text-xs text-emerald-300 font-medium mt-1">Total Right</div>
+            </div>
+            <div class="bg-rose-500/10 rounded-2xl p-4 text-center border border-rose-500/30">
+              <div id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0</div>
+              <div class="text-xs text-rose-300 font-medium mt-1">Total Wrong</div>
+            </div>
+            <div class="bg-slate-800 rounded-2xl p-4 text-center border border-slate-700">
+              <div id="res-unanswered" class="text-2xl sm:text-3xl font-extrabold text-slate-300">139</div>
+              <div class="text-xs text-slate-400 font-medium mt-1">Unanswered</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="review-wrong-btn" class="flex-1 py-3 px-5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition-colors cursor-pointer">
+              Review Mistakes
+            </button>
+            <button id="retake-btn" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-[#00b4d8] to-emerald-500 hover:brightness-110 text-slate-950 font-extrabold text-sm transition-all cursor-pointer">
+              Restart Exam
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm()) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <h3 class="text-lg font-bold text-slate-900">Reset Exam Progress?</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        This will clear all your answers and reset your score back to 0. Are you sure?
+      </p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancel-reset-btn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirm-reset-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold cursor-pointer">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Footer -->
+  <footer class="mt-auto py-4 text-center border-t border-slate-200 bg-white">
+    <p class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-slate-500">
+      <span>eng oufaa</span>
+      <svg class="heartbeat-icon w-3.5 h-3.5 text-rose-500" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </p>
+  </footer>
+
+  <!-- =========================
+       3. QUESTION BANK DATA & APP LOGIC
+       ========================= -->
+  <script>
+    // Complete Question Bank: 124 MCQs + 15 True/False = 139 Questions
+    const QUESTIONS = [
+      // --- PART I: MCQ (1 - 20: X-ray Bank Part 1) ---
+      { id: 1, type: "mcq", topic: "X-ray", q: "Which of the following is the oldest and most common form of medical imaging?", opts: ["Computed Tomography (CT)", "X-ray", "Magnetic Resonance Imaging (MRI)", "Ultrasound"], ans: 1, exp: "الأشعة السينية (X-ray) هي أقدم وأشهر وسيلة تصوير طبي مستخدمة في المستشفيات." },
+      { id: 2, type: "mcq", topic: "X-ray", q: "When the X-ray beam passes through the body and falls on the film or a special plate, it casts:", opts: ["A three-dimensional image", "Bright light", "A type of shadow", "A magnetic signal"], ans: 2, exp: "شعاع الـ X-ray لما بيعدي من الجسم ويقع على الفيلم بيكوّن ما يشبه الظل (Shadow) حسب كثافة الأنسجة." },
+      { id: 3, type: "mcq", topic: "X-ray", q: "How do dense tissues like bone appear on an X-ray film?", opts: ["Darker", "White", "Transparent", "Gray"], ans: 1, exp: "الأنسجة الكثيفة زي العظام بتمتص معظم الأشعة وما بتخليهاش توصل للفيلم فبتظهر باللون الأبيض." },
+      { id: 4, type: "mcq", topic: "X-ray", q: "What is the purpose of using a 'Contrast Agent' in an X-ray examination?", opts: ["To reduce the amount of radiation reaching the patient", "To cool the X-ray tube", "To anesthetize the patient", "To highlight parts of the body and make them appear clearer"], ans: 3, exp: "الصبغة (Contrast Agent) بتُستخدم لتوضيح وإبراز أجزاء معينة داخل الجسم عشان تبان بوضوح في الصورة." },
+      { id: 5, type: "mcq", topic: "X-ray", q: "Which of the following conditions is commonly diagnosed or monitored using an X-ray?", opts: ["Brittle hair and nails", "Chronic high blood pressure", "Artery blockages", "Chemical changes in the blood"], ans: 2, exp: "الـ X-ray بيُستخدم في تشخيص ومتابعة انسداد الشرايين (Artery blockages) والكسور والأورام." },
+      { id: 6, type: "mcq", topic: "X-ray", q: "Which of the following is NOT listed among the diagnostic uses of X-rays in the content?", opts: ["Abdominal pain", "Chemical reactions in cells", "Bone fractures", "Cancer"], ans: 1, exp: "الأشعة السينية ما بتستخدمش لمراقبة التفاعلات الكيميائية جوه الخلايا." },
+      { id: 7, type: "mcq", topic: "X-ray", q: "What constitutes the 'heart' of the X-ray machine and sits inside a glass vacuum tube?", opts: ["High Frequency Generator", "A pair of electrodes (Cathode and Anode)", "Collimator", "Oil cooling system"], ans: 1, exp: "القلب الأساسي لجهاز الأشعة السينية هو زوج الأقطاب (Cathode و Anode) داخل الأنبوبة المفرغة." },
+      { id: 8, type: "mcq", topic: "X-ray", q: "What is the function of the Cathode in an X-ray tube?", opts: ["Receiving X-rays", "Directing the X-ray beam", "It is a heated filament that releases electrons (thermionic emission)", "Absorbing excess electron energy"], ans: 2, exp: "الـ Cathode عبارة عن فتيل ساخن (Filament) بيطلق الإلكترونات بظاهرة الانبعاث الحراري (Thermionic emission)." },
+      { id: 9, type: "mcq", topic: "X-ray", q: "What material is the positively charged flat disc (Anode) made of?", opts: ["Lead", "Copper", "Tungsten", "Glass"], ans: 2, exp: "الـ Anode مصنوع من التنجستن (Tungsten) لأنه بيتحمل درجات الحرارة العالية جداً وعدد الذرات فيه كبير." },
+      { id: 10, type: "mcq", topic: "X-ray", q: "What happens when a fast-moving electron strikes a tungsten atom in the X-ray tube?", opts: ["The tungsten atom completely disintegrates", "An electron is ejected from one of the atom's lower orbits", "The electron's energy is converted only into heat", "The charge of the atom's nucleus changes"], ans: 1, exp: "لما الإلكترون السريع يصطدم بذرة التنجستن، بيطرد إلكترون من أحد المدارات السفلية." },
+      { id: 11, type: "mcq", topic: "X-ray", q: "How is a high-energy X-ray photon released?", opts: ["By the vibration of the tungsten atom's nucleus", "When an electron in a higher orbit leaves the lower energy level", "By the transition of an electron from a higher orbit to a lower orbit in the atom", "By the fast electron hitting the tube envelope"], ans: 2, exp: "لما إلكترون من مدار أعلى ينزل لملء الفراغ في المدار الأقل، بيطلع فوتون X-ray عالي الطاقة." },
+      { id: 12, type: "mcq", topic: "X-ray", q: "From the preparation instructions for an X-ray exam, the patient is required to wear a hospital gown and:", opts: ["Eat a high-fat meal", "Perform light exercises", "Remove all jewelry and metal objects", "Drink large amounts of cold water"], ans: 2, exp: "المعادن والمجوهرات بتعمل ظل في صورة الأشعة وبتبوظ التشخيص، فلازم المريض يشيلها." },
+      { id: 13, type: "mcq", topic: "X-ray", q: "The contrast agent can be administered to the patient using all the following methods EXCEPT:", opts: ["Oral administration", "As an enema", "Inhalation", "Via a catheter (thin tube)"], ans: 2, exp: "الصبغة بتتاخد بالفم أو حقنة شرجية أو قسطرة، ومش بالاستنشاق (Inhalation)." },
+      { id: 14, type: "mcq", topic: "X-ray", q: "Which main component of the X-ray machine allows the radiographer to control the current and voltage of the X-ray tube to adjust quantity and quality?", opts: ["High Frequency Generator", "X-ray Tube", "Grid", "Operating Console"], ans: 3, exp: "لوحة التحكم (Operating Console) هي اللي بيتحكم منها فني الأشعة في الـ kVp والـ mA ووقت التعرض." },
+      { id: 15, type: "mcq", topic: "X-ray", q: "What is the unit of measurement for 'Radiation Quantity'?", opts: ["Kilovolt Peak (kVp)", "Milliampere (mA)", "Milli-Roentgen (mR) or mR/mAs", "Second (s)"], ans: 2, exp: "كمية الإشعاع (Radiation Quantity) بتتقاس بوحدة الـ Milli-Roentgen (mR) أو mR/mAs." },
+      { id: 16, type: "mcq", topic: "X-ray", q: "Why is the 'High Frequency Generator' preferred in X-ray machines?", opts: ["Because it operates in three phases and gives greater voltage ripple", "Because it only allows control of exposure time", "Because it operates in a single phase and gives less voltage ripple", "Because it is designed to be static and large in size"], ans: 2, exp: "مولد التردد العالي (High Frequency Generator) بيدّي أقل تموج في الجهد (less voltage ripple) وكفاءة أعلى." },
+      { id: 17, type: "mcq", topic: "X-ray", q: "Which of the following parts is considered an internal component of the X-ray tube?", opts: ["Cathode", "Protective Housing", "Tube Support", "Glass or Metal Envelope"], ans: 0, exp: "الـ Cathode (والـ Anode) من المكونات الداخلية جوه أنبوبة الأشعة، الباقي مكونات خارجية أو غلاف." },
+      { id: 18, type: "mcq", topic: "X-ray", q: "What is the function of the 'Collimator'?", opts: ["Storing energy to power the tube", "Collecting scattered X-rays", "Minimizing the field of view and avoiding unnecessary exposure using lead plates", "Displaying patient data"], ans: 2, exp: "الـ Collimator بيضيق مجال الشعاع (field of view) بصفائح رصاص عشان يحمي المريض من الإشعاع الزايد." },
+      { id: 19, type: "mcq", topic: "X-ray", q: "What is the material of the 'Grid' strips, and what is its primary function?", opts: ["Glass, used to increase contrast", "Steel, used to absorb electrons", "Lead strips, used to eliminate scattered radiation (Scattered Radiation)", "Tungsten, used to generate X-rays"], ans: 2, exp: "الـ Grid مصنوع من شرائح رصاص (Lead strips) ووظيفتها الأساسية التخلص من الأشعة المشتتة." },
+      { id: 20, type: "mcq", topic: "X-ray", q: "How is the shadow formed on the Film to create the X-ray image?", opts: ["The film stays completely black when X-rays interact with it", "The film turns black where X-rays interact with it and stays white where they are absorbed", "The film turns white when X-rays interact with it", "The image is magnetically encoded on the film"], ans: 1, exp: "الأجزاء اللي بتوصل لها الأشعة بتسود الفيلم، والأجزاء اللي امتصت الأشعة زي العظم بتسيبه أبيض." },
+
+      // --- ECG, Ultrasound, Pulse Oximetry, Anesthesia, Electrosurgery (21 - 66) ---
+      { id: 21, type: "mcq", topic: "ECG", q: "…………… is the process of recording the electrical activity of the heart over a period of time using electrodes placed on the skin.", opts: ["Electroencephalograph", "Electromyograph", "Electroretinograph", "Electrocardiograph"], ans: 3, exp: "جهاز رسم القلب (Electrocardiograph / ECG) هو اللي بيسجل النشاط الكهربائي للقلب عن طريق أقطاب على الجلد." },
+      { id: 22, type: "mcq", topic: "Ultrasound", q: "…………… is a medical imaging technique that uses high frequency sound waves and their echoes.", opts: ["Ultrasound", "X-Ray", "Angio", "MRI"], ans: 0, exp: "السونار (Ultrasound) بيعتمد على موجات فوق صوتية عالية التردد وارتدادها (echoes)." },
+      { id: 23, type: "mcq", topic: "Ultrasound", q: "Ultrasound Parts include all the following except:", opts: ["Transducer probe", "Central processing unit (CPU)", "Transducer pulse controls", "X-ray tube"], ans: 3, exp: "أنبوبة الأشعة السينية (X-ray tube) مش من مكونات جهاز السونار." },
+      { id: 24, type: "mcq", topic: "ECG", q: "The electrical signal passes between the atria and ventricles through a group of cells called the:", opts: ["(SA) node", "(AV) node", "heart fiber", "atria"], ans: 1, exp: "الإشارة الكهربائية بتعدي بين الأذينين والبطينين عن طريق العقدة الأذينية البطينية (AV node)." },
+      { id: 25, type: "mcq", topic: "Ultrasound", q: "The transducer probe makes the sound waves and receives the echoes. It generates and receives sound waves using a principle called the:", opts: ["Piezo resistive", "Piezo electric", "Piezo magnetic", "Piezo electronic"], ans: 1, exp: "البروب بيشتغل بظاهرة الـ Piezoelectric (تحويل الكهرباء لموجات صوتية والعكس)." },
+      { id: 26, type: "mcq", topic: "ECG", q: "……………………. is a conductive pad in contact with the body that makes an electrical circuit with the ECG.", opts: ["rubber", "Earth", "Electrode", "Strap"], ans: 2, exp: "الـ Electrode هو القطعة الموصلة اللي بتلمس الجسم وتكمل الدايرة الكهربائية مع جهاز الـ ECG." },
+      { id: 27, type: "mcq", topic: "Ultrasound", q: "Ultrasound can be very useful in all of the following except:", opts: ["Obstetrics and Gynecology", "Cardiology", "bone fracture", "Urology"], ans: 2, exp: "الموجات فوق الصوتية مش مفيدة في كسور العظام (bone fracture) لأنها ما بتعديش من العظم، الأفضل هو الـ X-ray." },
+      { id: 28, type: "mcq", topic: "ECG", q: "The most common electrode used for an ECG machine is the ……………. electrode because it is stable when exposed to biological tissue.", opts: ["Fe FeCl", "Na NaCl", "Si SiCl", "Ag AgCl"], ans: 3, exp: "قطب الفضة/كلوريد الفضة (Ag/AgCl) هو الأشهر والأكثر استقراراً عند ملامسة الجلد." },
+      { id: 29, type: "mcq", topic: "Ultrasound", q: "Using A-mode, a single transducer scans a line through the body to detect only:", opts: ["2D view", "3D view", "4D view", "Depth"], ans: 3, exp: "وضع الـ A-mode (Amplitude mode) بيعمل مسح لخط واحد فقط لقياس العمق (Depth)." },
+      { id: 30, type: "mcq", topic: "ECG", q: "Electrocardiographs record small voltages of about …………………… that appear on the skin as a result of cardiac activity.", opts: ["(1 mV)", "(1 V)", "(1 kV)", "(10 V)"], ans: 0, exp: "جهد إشارة القلب على سطح الجلد صغير جداً وبيكون في حدود 1 مللي فولت (1 mV)." },
+      { id: 31, type: "mcq", topic: "Ultrasound", q: "All of that are types of ultrasound probes except:", opts: ["Linear", "convex", "concave", "phased array"], ans: 2, exp: "أنواع البروب المعروفة هي Linear و Convex و Phased array، ومافيش نوع اسمه Concave." },
+      { id: 32, type: "mcq", topic: "ECG", q: "The leads used in an ECG machine can be divided into all of the following except:", opts: ["Limb leads", "augmented limb leads", "chest Leads", "head lead"], ans: 3, exp: "توصيلات الـ ECG هي أطراف (Limb) ومُكبّرة (Augmented) وصدر (Chest)، مافيش Head lead." },
+      { id: 33, type: "mcq", topic: "Ultrasound", q: "Ultrasound frequencies in diagnostic radiology range from:", opts: ["(2-15 Hz)", "(2-15 MHz)", "(2-15 kHz)", "(20-30 MHz)"], ans: 1, exp: "التردد المستخدم في السونار التشخيصي بيتراوح ما بين 2 إلى 15 ميجا هرتز (MHz)." },
+      { id: 34, type: "mcq", topic: "ECG", q: "The ECG has a total of:", opts: ["(10–lead)", "(12–lead)", "(4–lead)", "(7–lead)"], ans: 1, exp: "رسم القلب القياسي بيتكون من إجمالي 12 Lead (مسار/توصيلة)." },
+      { id: 35, type: "mcq", topic: "X-ray", q: "X-ray exams can be used to view, monitor, or diagnose:", opts: ["bone fractures", "cancer", "abdominal pain", "All"], ans: 3, exp: "الـ X-ray بيستخدم لتشخيص الكسور والأورام وآلام البطن (كل ما سبق)." },
+      { id: 36, type: "mcq", topic: "ECG", q: "When an ECG machine is poorly grounded or not equipped to filter out this interference, you can get a thick looking ECG line:", opts: ["AC interference", "Muscle Tremor", "Motion artifact", "Other bio signal noise"], ans: 0, exp: "تداخل التيار المتردد (AC interference) بيحصل بسبب سوء التأريض وبيخلي خط الرسم تخين." },
+      { id: 37, type: "mcq", topic: "X-ray", q: "X-ray Tube has a positive component called:", opts: ["Cathode", "Grid", "Collimator", "Anode"], ans: 3, exp: "القطب الموجب جوه أنبوبة الأشعة هو الـ Anode." },
+      { id: 38, type: "mcq", topic: "Pulse Oximetry", q: "…………………………… is a noninvasive method for monitoring a person's oxygen saturation.", opts: ["ESU", "EEG", "ECG", "SPO2"], ans: 3, exp: "الـ SpO2 (Pulse oximetry) هي طريقة غير جراحية لقياس نسبة الأكسجين في الدم." },
+      { id: 39, type: "mcq", topic: "Medical Equipment", q: "Suction machine components arranged from the direction of the patient:", opts: ["Bacterial filter - Motor - Bottle", "Bottle - Bacterial filter - motor", "Bacterial filter - bottle - Motor", "Bottle - Motor - Bacterial filter"], ans: 1, exp: "الترتيب من ناحية المريض: البرطمان (Bottle) الأول لتجميع السوائل، ثم فلتر البكتيريا، ثم الموتور." },
+      { id: 40, type: "mcq", topic: "Pulse Oximetry", q: "Pulse oximetry tells you:", opts: ["ERG", "EMG", "Pulse rate", "ECG"], ans: 2, exp: "جهاز قياس الأكسجين بيطلع حاجتين: نسبة الأكسجين (SpO2) ومعدل النبض (Pulse rate)." },
+      { id: 41, type: "mcq", topic: "X-ray", q: "……….. is more dense than the soft tissues, allows few of the X-rays to pass through and appears white on the X-ray.", opts: ["Bone", "kidney", "liver", "blood"], ans: 0, exp: "العظم (Bone) أكثر كثافة من الأنسجة الرخوة فبيظهر أبيض في الأشعة." },
+      { id: 42, type: "mcq", topic: "Pulse Oximetry", q: "………………………. hemoglobin absorbs more red light and allows more infrared light to pass through:", opts: ["Oxygenated", "Deoxygenated", "All of the above", "No of the above"], ans: 1, exp: "الهيموجلوبين غير المؤكسج (Deoxygenated) بيمتص الضوء الأحمر أكتر ويعدّي الأشعة تحت الحمراء." },
+      { id: 43, type: "mcq", topic: "Defibrillator", q: "One of these isn’t a Defibrillator electrode:", opts: ["Spoon type", "Paddle type", "Pad type", "Bulb type"], ans: 3, exp: "أنواع أقطاب الصدمات: Spoon و Paddle و Pad، ومافيش نوع اسمه Bulb type." },
+      { id: 44, type: "mcq", topic: "Pulse Oximetry", q: "Oximetry Probe Placement at all of the following except:", opts: ["Finger", "Earlobe", "Heel (neonates)", "Head"], ans: 3, exp: "الحساس بيتحط في الصباع أو شحمة الأذن أو كعب الرضيع، ومش في الرأس (Head)." },
+      { id: 45, type: "mcq", topic: "Defibrillator", q: "…….. is a very fast, irregular heart rhythm in the lower heart chambers (ventricles):", opts: ["Cardiac dysrhythmia", "Ventricular Fibrillation", "Atrial Fibrillation", "None of the above"], ans: 1, exp: "الرجفان البطيني (Ventricular Fibrillation) هو نبض سريع جداً وغير منتظم في البطينين." },
+      { id: 46, type: "mcq", topic: "Anesthesia", q: "All are Functions of Anesthesia Machine except:", opts: ["Provides O2", "Accurately mixes anesthetic gases and vapors", "Enables patient ventilation", "Measuring blood glucose"], ans: 3, exp: "قياس سكر الدم (Measuring blood glucose) مش من وظائف جهاز التخدير." },
+      { id: 47, type: "mcq", topic: "X-ray", q: "The voltage applied across an X-rays tube is nearly:", opts: ["10 V", "100 V", "100 kV", "10 MV"], ans: 2, exp: "الجهد المطبق على أنبوبة الأشعة السينية عالي جداً وبيكون في حدود 100 كيلو فولت (100 kV)." },
+      { id: 48, type: "mcq", topic: "Anesthesia", q: "Anesthesia Machine can give 35-70 L/min of flow with a pressure of 45-60 PSIG of only oxygen by pressing:", opts: ["O2 Flush", "Vaporizer", "APL", "safety knob"], ans: 0, exp: "زر الـ O2 Flush بيدفع أكسجين نقي بكمية عالية للطوارئ (35-70 لتر/دقيقة)." },
+      { id: 49, type: "mcq", topic: "Anesthesia", q: ".................... is the device that uses an adjustable needle valve to deliver the desired flow of oxygen in ml or liters per minute to the patient breathing circuit:", opts: ["O2 Flush", "Vaporizer", "APL", "O2 flowmeter"], ans: 3, exp: "الـ Flowmeter بيستخدم صمام إبرة للتحكم في معدل تدفق الأكسجين باللتر أو المللي في الدقيقة." },
+      { id: 50, type: "mcq", topic: "Anesthesia", q: ".................. absorbs Carbon dioxide from the patient breathing circuit in Anesthesia Machine:", opts: ["soda lime", "Vaporizer", "APL", "O2 flowmeter"], ans: 0, exp: "مادة الـ Soda lime هي اللي بتمتص ثاني أكسيد الكربون (CO2) من دايرة التنفس." },
+      { id: 51, type: "mcq", topic: "Anesthesia", q: "In Anesthesia Machine excess gas is discharged through the:", opts: ["soda lime", "Vaporizer", "APL valve", "O2 flowmeter"], ans: 2, exp: "الغاز الزايد عن حاجة المريض بيخرج من صمام الـ APL valve." },
+      { id: 52, type: "mcq", topic: "Anesthesia", q: "All of the following medical gases are used in Anesthesia Machine except:", opts: ["oxygen", "nitrous oxide", "medical air", "carbon dioxide"], ans: 3, exp: "ثاني أكسيد الكربون (CO2) مش بيستخدم كغاز طبي للتخدير، إحنا بنحاول نتخلص منه أصلاً." },
+      { id: 53, type: "mcq", topic: "Anesthesia", q: "Piped oxygen is supplied at a pressure of about ........ at the terminal end.", opts: ["4-5 Bar", "14-15 Bar", "120 Bar", "1-2 Bar"], ans: 0, exp: "ضغط الأكسجين في شبكة الغازات الطبية بيكون حوالي 4 إلى 5 بار." },
+      { id: 54, type: "mcq", topic: "Medical Equipment", q: "............. deliver fresh gas from a compressed gas source during each inspiration, and discharge all exhaled gas into the room:", opts: ["Anesthesia", "Ventilators", "Vaporizer", "Oximetry"], ans: 1, exp: "أجهزة التنفس الصناعي (Ventilators) بتدي غاز نقي في كل شهيق وتطرد الزفير للخارج." },
+      { id: 55, type: "mcq", topic: "Electrosurgery", q: "……….. uses electricity to heat an object that is then used to burn a specific site e.g. a hot wire:", opts: ["Electrocautery", "Ventilator", "Anesthesia", "Electrosurgery"], ans: 0, exp: "الـ Electrocautery بيستخدم الكهرباء لتسخين سلك فقط والسلك هو اللي بيكوي النسيج (التيار مش بيعدي في المريض)." },
+      { id: 56, type: "mcq", topic: "Electrosurgery", q: "………. the electrical current heats the tissue. The current must pass through the tissue to produce the desired effect:", opts: ["Electrocautery", "Ventilators", "Anesthesia", "Electrosurgery"], ans: 3, exp: "في الـ Electrosurgery التيار الكهربائي نفسه هو اللي بيعدي جوه النسيج ويسخنه." },
+      { id: 57, type: "mcq", topic: "Electrosurgery", q: "…… divides tissue with electric sparks that focus intense heat at surgical site. By sparking we achieve maximum current concentration:", opts: ["Cutting", "Fulguration", "Desiccation", "Welding"], ans: 0, exp: "وضع القطع (Cutting) بيفصل النسيج بشرارات كهربائية عالية التركيز والحرارة." },
+      { id: 58, type: "mcq", topic: "Electrosurgery", q: "In electrosurgery, an electrode that collects the current used to operate on the patient and returns it to a current generator is called:", opts: ["Patient Return Electrode", "Patient Active Electrode", "power cable", "Bipolar Cable"], ans: 0, exp: "الـ Patient Return Electrode (الأرضي/الراجع) بيجمع التيار من المريض ويرجعه للجهاز." },
+      { id: 59, type: "mcq", topic: "Medical Equipment", q: "ECG, EEG, X-ray machines, CT, MRI machines are types of …… Equipment:", opts: ["Therapeutic", "Diagnostics", "Research", "Life support"], ans: 1, exp: "كل دي أجهزة تشخيصية (Diagnostics Equipment) بتساعد الدكتور يكتشف المرض." },
+      { id: 60, type: "mcq", topic: "Medical Equipment", q: "Endoscopes machines are types of:", opts: ["Therapeutic Equipment only", "Diagnostics Equipment only", "Diagnostics & Therapeutic Equipment", "Life support Equipment"], ans: 2, exp: "المناظير (Endoscopes) بتستخدم للتشخيص وكمان للعلاج/الجراحة." },
+      { id: 61, type: "mcq", topic: "Medical Equipment", q: "All are types of laboratory equipment except:", opts: ["sample separation", "Microscopy", "Hematology", "X-ray"], ans: 3, exp: "الـ X-ray جهاز تصوير إشعاعي مش من أجهزة المعامل." },
+      { id: 62, type: "mcq", topic: "ECG", q: "The upper two chambers of the heart are called:", opts: ["Atria", "Ventricles", "heart valve", "Atria and Ventricle"], ans: 0, exp: "الحجرتان العلويتان في القلب اسمهم الأذينين (Atria)." },
+      { id: 63, type: "mcq", topic: "ECG", q: "The lower two chambers of the heart are called:", opts: ["Atria", "Ventricles", "heart valve", "Atria and Ventricle"], ans: 1, exp: "الحجرتان السفليتان في القلب اسمهم البطينين (Ventricles)." },
+      { id: 64, type: "mcq", topic: "Pulse Oximetry", q: "Red light is in the ................. wavelength light band.", opts: ["660 nm", "900-940 nm", "200 nm", "1200 nm"], ans: 0, exp: "الطول الموجي للضوء الأحمر في جهاز SpO2 هو 660 نانومتر." },
+      { id: 65, type: "mcq", topic: "Pulse Oximetry", q: "Infrared light is in the ................. wavelength.", opts: ["660 nm", "900-940 nm", "200 nm", "1200 nm"], ans: 1, exp: "الطول الموجي للأشعة تحت الحمراء هو 900-940 نانومتر." },
+      { id: 66, type: "mcq", topic: "Anesthesia", q: "…. allows anesthetist to provide measured amount of oxygen to the patient:", opts: ["Manometer", "Diathermy", "Pulse oximeter", "Flowmeter"], ans: 3, exp: "الـ Flowmeter هو اللي بيسمح لطبيب التخدير بضبط كمية الأكسجين بالظبط." },
+
+      // --- Defibrillator Bank (67 - 86) ---
+      { id: 67, type: "mcq", topic: "Defibrillator", q: "What does AED stand for?", opts: ["Automated External Device", "Automated External Defibrillator", "Automated Emergency Device", "Automated Emergency Defibrillator"], ans: 1, exp: "اختصار AED هو Automated External Defibrillator (جهاز صدمات خارجي آلي)." },
+      { id: 68, type: "mcq", topic: "Defibrillator", q: "What is the primary function of an AED?", opts: ["To monitor vital signs", "To analyze heart rhythm and deliver shocks", "To provide medication", "To perform CPR"], ans: 1, exp: "وظيفته الأساسية تحليل نبض القلب وإعطاء صدمة كهربائية لو احتاج المريض." },
+      { id: 69, type: "mcq", topic: "Defibrillator", q: "What happens to the Status Indicator during a self-test?", opts: ["It stays green", "It turns red", "It flashes blue", "It turns yellow"], ans: 1, exp: "أثناء الاختبار الذاتي أو عند وجود مشكلة بيتحول المؤشر للون الأحمر." },
+      { id: 70, type: "mcq", topic: "Defibrillator", q: "What energy level is recommended for the first shock given to adults?", opts: ["100 joules", "200 joules", "300 joules", "400 joules"], ans: 1, exp: "الطاقة الموصى بها لأول صدمة للبالغين (في جهاز biphasic) هي 200 جول." },
+      { id: 71, type: "mcq", topic: "Defibrillator", q: "Which type of defibrillator requires clinical expertise to operate?", opts: ["Automatic", "External", "Manual", "Internal"], ans: 2, exp: "الجهاز اليدوي (Manual) بيحتاج طبيب أو خبرة طبية لتحديد الطاقة وتوقيت الصدمة." },
+      { id: 72, type: "mcq", topic: "Defibrillator", q: "What is ventricular fibrillation?", opts: ["A normal heart rhythm", "A very fast, irregular heart rhythm", "Slow heartbeats", "Steady heartbeats"], ans: 1, exp: "هو اضطراب سريع جداً وغير منتظم في البطينين." },
+      { id: 73, type: "mcq", topic: "Defibrillator", q: "How does a defibrillator help during ventricular fibrillation?", opts: ["By monitoring heart rate", "By applying a high energy shock", "By pacing the heart", "By administering medication"], ans: 1, exp: "بيدي صدمة كهربائية عالية الطاقة لإعادة ضبط نبض القلب." },
+      { id: 74, type: "mcq", topic: "Defibrillator", q: "What type of defibrillator is implanted inside the body?", opts: ["External Defibrillator", "Manual Defibrillator", "Internal Defibrillator", "Automatic Defibrillator"], ans: 2, exp: "الجهاز اللي بيتزرع جوه الجسم اسمه Internal Defibrillator (أو ICD)." },
+      { id: 75, type: "mcq", topic: "Defibrillator", q: "What is the maximum energy delivered by a biphasic defibrillator?", opts: ["100 joules", "200 joules", "300 joules", "360 joules"], ans: 1, exp: "أقصى طاقة مذكورة في بنك الأسئلة لجهاز الـ Biphasic هي 200 جول." },
+      { id: 76, type: "mcq", topic: "Defibrillator", q: "What is the purpose of the capacitor in a defibrillator?", opts: ["To store electrical energy", "To monitor heart rhythm", "To administer shocks", "To provide power supply"], ans: 0, exp: "المكثف (Capacitor) وظيفته تخزين الطاقة الكهربائية اللي هتتفرغ في الصدمة." },
+      { id: 77, type: "mcq", topic: "Defibrillator", q: "What is the correct placement for electrodes in an anterior-posterior position?", opts: ["Both on the front of the chest", "One on the front and one on the back", "Both on the sides", "One on the neck and one on the chest"], ans: 1, exp: "الوضع الأمامي الخلفي يعني قطب على الصدر من قدام وقطب على الضهر من ورا." },
+      { id: 78, type: "mcq", topic: "Defibrillator", q: "What should be checked daily for AED maintenance?", opts: ["Battery life only", "Status Indicator and equipment", "Expiration dates only", "External appearance only"], ans: 1, exp: "الفحص اليومي بيشمل مؤشر الحالة (Status Indicator) وسلامة ملحقات الجهاز." },
+      { id: 79, type: "mcq", topic: "Defibrillator", q: "What happens if a defibrillator's self-test is unsuccessful?", opts: ["It continues to operate", "The indicator stays green", "The indicator turns red", "The device shuts down"], ans: 2, exp: "لو الاختبار الذاتي فشل، المؤشر بينور أحمر للتنبيه بوجود عطل." },
+      { id: 80, type: "mcq", topic: "Defibrillator", q: "What condition does atrial fibrillation represent?", opts: ["Irregular rhythm in the ventricles", "Irregular rhythm in the atria", "Steady heartbeats", "No heartbeats"], ans: 1, exp: "الرجفان الأذيني (Atrial fibrillation) هو عدم انتظام في الأذينين (atria)." },
+      { id: 81, type: "mcq", topic: "Defibrillator", q: "What is the role of inductors in a defibrillator?", opts: ["To provide energy storage", "To prolong current flow", "To analyze heart rhythm", "To administer shocks"], ans: 1, exp: "الملفات (Inductors) بتطوّل مدة مرور التيار وتحسن شكل موجة الصدمة." },
+      { id: 82, type: "mcq", topic: "Defibrillator", q: "What is the appropriate gel usage for defibrillator paddles?", opts: ["No gel is needed", "Too little gel increases burn risk", "Too much gel is always better", "Gel can be replaced with water"], ans: 1, exp: "قلة الجل بتزود مقاومة الجلد وممكن تسبب حروق للمريض." },
+      { id: 83, type: "mcq", topic: "Defibrillator", q: "What is the impact of time on survival rates after cardiac arrest?", opts: ["No impact", "After 8 minutes, neurological damage begins", "After 20 minutes, survival is guaranteed", "Time does not affect survival rates"], ans: 1, exp: "الوقت حرج جداً؛ بعد 8 دقايق من توقف القلب بيبدأ تلف الأعصاب والمخ." },
+      { id: 84, type: "mcq", topic: "Defibrillator", q: "Which type of defibrillator is small and guides the operator through voice prompts?", opts: ["Internal", "Manual", "Automatic", "External"], ans: 2, exp: "الجهاز الأوتوماتيكي (Automatic/AED) حجمه صغير وبيرشد المسعف بأوامر صوتية." },
+      { id: 85, type: "mcq", topic: "Defibrillator", q: "What is a key component of an implantable cardioverter defibrillator (ICD)?", opts: ["It provides continuous monitoring", "It only delivers shocks, never pacing", "It is only used for emergencies", "It is not programmable"], ans: 0, exp: "جهاز الـ ICD المزروع بيراقب نبض القلب بشكل مستمر (continuous monitoring)." },
+      { id: 86, type: "mcq", topic: "Defibrillator", q: "What is the function of the defibrillator paddles?", opts: ["To monitor blood pressure", "To deliver electrical shocks to the heart", "To provide medication", "To perform CPR"], ans: 1, exp: "الـ Paddles وظيفتها توصيل الصدمة الكهربائية لصدر المريض." },
+
+      // --- Question Bank 2 (87 - 104: Anesthesia, Diathermy & Extra 5 MCQs) ---
+      { id: 87, type: "mcq", topic: "Anesthesia", q: "All of them are functions of Anesthesia Machine except:", opts: ["Provides O2", "mixes anesthetic gases and vapors", "Organize heart pump", "Enables patient ventilation"], ans: 2, exp: "تنظيم ضخ القلب (Organize heart pump) مش من وظائف جهاز التخدير." },
+      { id: 88, type: "mcq", topic: "Anesthesia", q: "Gas source - compressed oxygen:", opts: ["Contraction of the heart", "Provides for the oxygen requirements", "Life support equipment", "None of the above"], ans: 1, exp: "مصدر الأكسجين المضغوط بيوفر احتياجات المريض من الأكسجين." },
+      { id: 89, type: "mcq", topic: "Anesthesia", q: "Cylinder sizes are designated according to letters, which one is common?", opts: ["size M", "size V", "size B", "size E"], ans: 3, exp: "حجم الأسطوانة الشائع في أجهزة التخدير هو Size E." },
+      { id: 90, type: "mcq", topic: "Anesthesia", q: "Oxygen in the high-pressure tank is at up to:", opts: ["2200 psi", "50 psi", "4000 psi", "None of the above"], ans: 0, exp: "ضغط الأكسجين جوه الأسطوانة العالية الضغط بيوصل لـ 2200 psi." },
+      { id: 91, type: "mcq", topic: "Anesthesia", q: "In the anesthetic machine, the pressure is lowered by a regulator to provide a safe operating pressure:", opts: ["10/20 psi", "45/50 psi", "200/300 psi", "1000/2000 psi"], ans: 1, exp: "المنظم (Regulator) بيخفض الضغط لحوالي 45-50 psi عشان يكون آمن للتشغيل." },
+      { id: 92, type: "mcq", topic: "Anesthesia", q: "………. allows anesthetist to provide measured amount of oxygen to the patient:", opts: ["Manometer", "Pulse oximeter", "Diathermy", "Flowmeter"], ans: 3, exp: "الـ Flowmeter هو المسؤول عن ضبط كمية الأكسجين بالظبط." },
+      { id: 93, type: "mcq", topic: "Anesthesia", q: "Flow rates are expressed in:", opts: ["liter/second", "liter/minute", "liter/hour", "none of the above"], ans: 1, exp: "معدل التدفق بيتقاس باللتر في الدقيقة (liter/minute)." },
+      { id: 94, type: "mcq", topic: "Anesthesia", q: "This supplies O2 in an emergency directly from the high pressure circuit and it is pure O2:", opts: ["Flowmeter", "vaporizer", "O2 flush", "all of them"], ans: 2, exp: "الـ O2 flush بيدي أكسجين نقي مباشرة في حالات الطوارئ." },
+      { id: 95, type: "mcq", topic: "Anesthesia", q: "………….. is designed to convert liquid anesthetic to vapor and to add a controlled amount of vapor to the carrier gas flowing through the machine:", opts: ["Flowmeter", "vaporizer", "O2 flush", "all of them"], ans: 1, exp: "الـ Vaporizer (المبخر) بيحول المخدر السائل لبخار بنسبة دقيقة." },
+      { id: 96, type: "mcq", topic: "Electrosurgery", q: "Devices intended for surgical cutting and for controlling bleeding by causing coagulation:", opts: ["ECG", "Anesthesia", "Pulse oximetry", "Diathermy"], ans: 3, exp: "جهاز الـ Diathermy (الكي الجراحي) بيستخدم في القطع وإيقاف النزيف بالتخثير." },
+      { id: 97, type: "mcq", topic: "Electrosurgery", q: "Which one is not a component of Diathermy?", opts: ["Generator", "Active electrode", "patient return electrode", "Transistor"], ans: 3, exp: "المكونات الأساسية هي المولد والقطب النشط والقطب الراجع، الترانزستور مكون إلكتروني داخلي مش جزء رئيسي." },
+      { id: 98, type: "mcq", topic: "Electrosurgery", q: "In the standard Diathermy figure, the continuous sine wave followed by the damped burst wave represent respectively:", opts: ["Coagulation, cutting", "cutting, coagulation", "None of the above", "cutting, cutting"], ans: 1, exp: "الموجة المستمرة (Continuous) هي Cutting، والموجة المتقطعة هي Coagulation." },
+      { id: 99, type: "mcq", topic: "Electrosurgery", q: "If there is partial detachment (of the return electrode):", opts: ["Thermal injury, often a burn happened", "Nothing happened", "Electrode can become “active”", "a & c"], ans: 3, exp: "لو قطب الراجع انفصل جزئياً بتقل المساحة وتزيد كثافة التيار فيحصل حرق وممكن القطب نفسه يبقى نشط." },
+      { id: 100, type: "mcq", topic: "Medical Equipment", q: "………. Equipment used during surgeries and other medical treatments to help patients recover:", opts: ["Laboratory", "Research", "Diagnostics", "Therapeutic"], ans: 3, exp: "الأجهزة العلاجية (Therapeutic) بتستخدم في الجراحات والعلاج لمساعدة المريض على الشفاء." },
+      { id: 101, type: "mcq", topic: "Pulse Oximetry", q: "Deoxygenated hemoglobin ……. more red light and allows more infrared light to …… through:", opts: ["pass & absorb", "pass & prevent", "absorb & pass", "prevent & absorb"], ans: 2, exp: "الهيموجلوبين غير المؤكسج بيمتص (absorb) الأحمر ويسمح بمرور (pass) الأشعة تحت الحمراء." },
+      { id: 102, type: "mcq", topic: "ECG", q: "The contraction in the heart is collected by the:", opts: ["(SA) node", "(AV) node", "heart fiber", "atria"], ans: 0, exp: "العقدة الجيبية الأذينية (SA node) هي المنظم الطبيعي اللي بيبدأ نبض وانقباض القلب." },
+      { id: 103, type: "mcq", topic: "X-ray", q: "………… is the filament that causes thermionic emission:", opts: ["Cathode", "Collimator", "Grid", "Anode"], ans: 0, exp: "الـ Cathode هو الفتيل الساخن المسؤول عن الانبعاث الحراري للإلكترونات." },
+      { id: 104, type: "mcq", topic: "Medical Equipment", q: "…... can pull out mucus, saliva, and other fluids for cleaning the airway for easy breathing:", opts: ["pulse oximetry", "Suction machine", "x-ray", "Ultrasound"], ans: 1, exp: "جهاز الشفط (Suction machine) بيسحب المخاط والسوائل لتنظيف مجرى التنفس." },
+
+      // --- Ultrasound & X-ray Bank (105 - 124) ---
+      { id: 105, type: "mcq", topic: "Ultrasound", q: "Ultrasound imaging depends mainly on:", opts: ["High-frequency sound waves and their echoes", "X-ray radiation passing through the body", "Magnetic fields produced by body tissues", "Electrical signals generated by the heart"], ans: 0, exp: "السونار بيعتمد على الموجات فوق الصوتية وصدى ارتدادها (echoes)." },
+      { id: 106, type: "mcq", topic: "Ultrasound", q: "The average propagation velocity of ultrasound in soft tissue is approximately:", opts: ["330 m/s", "1480 m/s", "1540 m/s", "4080 m/s"], ans: 2, exp: "متوسط سرعة انتشار الموجات فوق الصوتية في الأنسجة الرخوة هو 1540 متر/ثانية." },
+      { id: 107, type: "mcq", topic: "Ultrasound", q: "When an electrical current is applied to the piezoelectric crystals inside the transducer probe, they:", opts: ["Produce magnetic fields", "Change shape rapidly and generate sound waves", "Store the ultrasound images", "Display the processed data"], ans: 1, exp: "كريستالات الـ Piezoelectric لما تاخد كهرباء بتهتز بسرعة وتغيّر شكلها فتولّد موجات صوتية." },
+      { id: 108, type: "mcq", topic: "Ultrasound", q: "Which component is responsible for processing the received electrical signals and performing the necessary calculations?", opts: ["Display", "Printer", "Keyboard/Cursor", "Central Processing Unit (CPU)"], ans: 3, exp: "وحدة المعالجة المركزية (CPU) هي المسؤولة عن معالجة الإشارات والحسابات." },
+      { id: 109, type: "mcq", topic: "Ultrasound", q: "The transducer pulse controls are used to adjust:", opts: ["Image storage and printing", "Amplitude, frequency, and duration of ultrasound pulses", "The temperature of body tissues", "The speed of blood flow directly"], ans: 1, exp: "وحدة التحكم في النبضات بتضبط السعة (Amplitude) والتردد (Frequency) ومدة النبضة." },
+      { id: 110, type: "mcq", topic: "Ultrasound", q: "Which component allows the operator to add notes and take measurements from the displayed image?", opts: ["Disk storage device", "Keyboard/Cursor", "Transducer probe", "Printer"], ans: 1, exp: "الكيبورد والمؤشر (Keyboard/Cursor) بيسمحوا للطبيب يكتب ملاحظات وياخد قياسات." },
+      { id: 111, type: "mcq", topic: "Ultrasound", q: "Three-dimensional ultrasound images are produced by:", opts: ["Increasing the frequency of the ultrasound waves only", "Combining several two-dimensional images using specialized software", "Measuring the temperature of body tissues", "Using reflected waves without computer processing"], ans: 1, exp: "صورة الـ 3D بتتكون بدمج عدة صور 2D عن طريق برنامج مخصص." },
+      { id: 112, type: "mcq", topic: "Ultrasound", q: "In Doppler ultrasound, when an object moves toward the probe, the frequency of the reflected echoes generally:", opts: ["Increases", "Decreases", "Remains constant", "Disappears"], ans: 0, exp: "حسب تأثير دوبلر، لما الجسم يقرب من البروب تردد الصدى المرتد بيزيد." },
+      { id: 113, type: "mcq", topic: "Ultrasound", q: "Which material is commonly used in medical ultrasound transducers?", opts: ["Copper", "Aluminum", "Lead Zirconate Titanate (PZT)", "Stainless steel"], ans: 2, exp: "المادة الأشهر لصناعة كريستالات السونار هي الـ PZT (Lead Zirconate Titanate)." },
+      { id: 114, type: "mcq", topic: "Ultrasound", q: "Which of the following is considered a possible biological effect of ultrasound?", opts: ["Ionizing radiation production", "Cavitation and local temperature increase", "Complete prevention of tissue heating", "Permanent elimination of gas bubbles"], ans: 1, exp: "من التأثيرات الحيوية المحتملة للسونار: التجويف (Cavitation) وارتفاع الحرارة الموضعي." },
+      { id: 115, type: "mcq", topic: "X-ray", q: "The heart of an X-ray machine is:", opts: ["Collimator", "X-ray Tube", "Grid", "Film"], ans: 1, exp: "قلب جهاز الأشعة السينية هو الـ X-ray Tube." },
+      { id: 116, type: "mcq", topic: "X-ray", q: "The Cathode is:", opts: ["A heated filament", "A lead plate", "A flat tungsten disc", "A glass envelope"], ans: 0, exp: "الـ Cathode عبارة عن فتيل ساخن (heated filament)." },
+      { id: 117, type: "mcq", topic: "X-ray", q: "Thermionic emission occurs when:", opts: ["The anode is cooled", "The filament is heated", "The grid absorbs radiation", "The film is exposed"], ans: 1, exp: "الانبعاث الحراري بيحصل لما الفتيل (Filament) يسخن." },
+      { id: 118, type: "mcq", topic: "X-ray", q: "The Anode is made of:", opts: ["Aluminum", "Copper", "Tungsten", "Lead"], ans: 2, exp: "الـ Anode مصنوع من التنجستن (Tungsten)." },
+      { id: 119, type: "mcq", topic: "X-ray", q: "The Operating Console controls:", opts: ["Patient position only", "kVp, mA, and exposure time", "Film size only", "Grid movement only"], ans: 1, exp: "لوحة التحكم بتضبط الجهد (kVp) والتيار (mA) ووقت التعرض." },
+      { id: 120, type: "mcq", topic: "X-ray", q: "Which component supplies power to the X-ray tube?", opts: ["High Frequency Generator", "Collimator", "Bucky", "Film"], ans: 0, exp: "المولد عالي التردد (High Frequency Generator) هو اللي بيغذي الأنبوبة بالكهرباء." },
+      { id: 121, type: "mcq", topic: "X-ray", q: "The Collimator is used to:", opts: ["Produce electrons", "Reduce scattered radiation", "Restrict the X-ray beam", "Record the image"], ans: 2, exp: "الـ Collimator بيحدد ويضيق حزمة الأشعة (Restrict the X-ray beam)." },
+      { id: 122, type: "mcq", topic: "X-ray", q: "The Grid is placed:", opts: ["Before the patient", "After the patient", "Inside the Cathode", "Inside the Generator"], ans: 1, exp: "الـ Grid بيتحط بعد المريض وقبل الفيلم عشان يمنع الأشعة المشتتة." },
+      { id: 123, type: "mcq", topic: "X-ray", q: "The Bucky is used to:", opts: ["Support the Grid and image receptor", "Produce X-rays", "Heat the filament", "Control kVp"], ans: 0, exp: "الـ Bucky بيشيل ويحرك الـ Grid وحامل الفيلم/المستقبل." },
+      { id: 124, type: "mcq", topic: "X-ray", q: "Dense tissues such as bones appear __ on the X-ray film.", opts: ["Black", "Dark gray", "White", "Transparent"], ans: 2, exp: "العظم بيمتص الأشعة فبيظهر باللون الأبيض (White)." },
+
+      // --- PART II: TRUE / FALSE (125 - 139: 15 Questions) ---
+      { id: 125, type: "tf", topic: "X-ray", q: "Radiation quantity is expressed in Milli-Roentgen (mR) or mR/mAs.", opts: ["True", "False"], ans: 0, exp: "صح، كمية الإشعاع بتتقاس بوحدة الـ Milli-Roentgen (mR) أو mR/mAs." },
+      { id: 126, type: "tf", topic: "X-ray", q: "Soft tissues, like muscles, appear white on the film because they block most of the radiation.", opts: ["True", "False"], ans: 1, exp: "غلط، الأنسجة الكثيفة زي العظم هي اللي بتظهر بيضاء؛ العضلات والأنسجة الرخوة بتظهر رمادي." },
+      { id: 127, type: "tf", topic: "X-ray", q: "The examination room may be kept cool to keep the equipment from overheating.", opts: ["True", "False"], ans: 0, exp: "صح، غرفة الأشعة بتكون باردة عشان تحمي الأجهزة من السخونة الزايدة." },
+      { id: 128, type: "tf", topic: "X-ray", q: "The Anode is the filament that causes thermionic emission.", opts: ["True", "False"], ans: 1, exp: "غلط، الـ Cathode هو الفتيل الساخن اللي بيعمل الانبعاث الحراري، مش الـ Anode." },
+      { id: 129, type: "tf", topic: "X-ray", q: "The Grid is placed directly before the patient and works to minimize the field of view.", opts: ["True", "False"], ans: 1, exp: "غلط، ده وصف الـ Collimator. الـ Grid بيتحط بعد المريض عشان يشيل الأشعة المشتتة." },
+      { id: 130, type: "tf", topic: "Anesthesia", q: "The vaporizer is graduated in percent concentrations.", opts: ["True", "False"], ans: 0, exp: "صح، المبخر (Vaporizer) مدرّج بالنسبة المئوية لتركيز المخدر." },
+      { id: 131, type: "tf", topic: "Anesthesia", q: "If the oxygen flow is turned off, anesthetic is delivered to the patient any more.", opts: ["True", "False"], ans: 1, exp: "غلط، لو الأكسجين اتقفل مفيش غاز حامل هيوصل المخدر للمريض." },
+      { id: 132, type: "tf", topic: "Anesthesia", q: "In rebreathing circuit, gases exhaled by the patient travel through the expiratory hose and enter the carbon dioxide canister.", opts: ["True", "False"], ans: 0, exp: "صح، في دائرة إعادة التنفس غازات الزفير بتدخل لحاوية امتصاص الـ CO2." },
+      { id: 133, type: "tf", topic: "Anesthesia", q: "In rebreathing circuit expired oxygen and anesthetic vapor are re-circulated and reused.", opts: ["True", "False"], ans: 0, exp: "صح، الأكسجين والمخدر المتبقي بيتعاد تدويرهم واستخدامهم تاني." },
+      { id: 134, type: "tf", topic: "Anesthesia", q: "The non-rebreathing circuit, exhaled gases doesn’t pass through another hose and may enter a reservoir bag.", opts: ["True", "False"], ans: 1, exp: "غلط، في الدائرة غير المعادة للتنفس غازات الزفير بتخرج بره ومش بتتعاد." },
+      { id: 135, type: "tf", topic: "Anesthesia", q: "The non-rebreathing circuit higher waste of both carrier gas and anesthetic results in increased cost.", opts: ["True", "False"], ans: 0, exp: "صح، لأن الغازات بتتطرد كلها بره وده بيزود الفاقد والتكلفة." },
+      { id: 136, type: "tf", topic: "Electrosurgery", q: "Electrocautery passing electrical current through tissues.", opts: ["True", "False"], ans: 1, exp: "غلط، الـ Electrocautery بيسخن سلك فقط، اللي بيمرر التيار جوه النسيج هو الـ Electrosurgery." },
+      { id: 137, type: "tf", topic: "Electrosurgery", q: "Electrosurgery using current to heat an element which applied to tissues.", opts: ["True", "False"], ans: 1, exp: "غلط، ده تعريف الـ Electrocautery مش الـ Electrosurgery." },
+      { id: 138, type: "tf", topic: "Electrosurgery", q: "The ESU converts electrical energy drawn from the mains supply to a high frequency current.", opts: ["True", "False"], ans: 0, exp: "صح، وحدة الجراحة الكهربائية (ESU) بتحول تيار الكهرباء العادي لتيار عالي التردد." },
+      { id: 139, type: "tf", topic: "Electrosurgery", q: "Direct Coupling Occurs when the active electrode touches another metal instrument.", opts: ["True", "False"], ans: 0, exp: "صح، الاقتران المباشر (Direct Coupling) بيحصل لما القطب النشط يلمس آلة معدنية تانية." }
+    ];
+
+    // State
+    let answers = {}; // { questionId: selectedIndex }
+    let currentFilter = 'all';
+
+    // DOM Elements
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const examScreen = document.getElementById('exam-screen');
+    const startBtn = document.getElementById('start-btn');
+    const questionsContainer = document.getElementById('questions-container');
+    const statAnswered = document.getElementById('stat-answered');
+    const statTotal = document.getElementById('stat-total');
+    const statPercent = document.getElementById('stat-percent');
+    const statRight = document.getElementById('stat-right');
+    const statWrong = document.getElementById('stat-wrong');
+    const progressBar = document.getElementById('progress-bar');
+    const tabWrong = document.getElementById('tab-wrong');
+    const tabWrongCount = document.getElementById('tab-wrong-count');
+    const resultsPanel = document.getElementById('results-panel');
+    const resPercent = document.getElementById('res-percent');
+    const resRight = document.getElementById('res-right');
+    const resWrong = document.getElementById('res-wrong');
+    const resUnanswered = document.getElementById('res-unanswered');
+    const resultsStatusBadge = document.getElementById('results-status-badge');
+    const resultsHeader = document.getElementById('results-header');
+    const resetModal = document.getElementById('reset-modal');
+
+    // Start Exam
+    startBtn.addEventListener('click', () => {
+      welcomeScreen.classList.add('hidden');
+      examScreen.classList.remove('hidden');
+      renderQuestions();
+      updateStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Render Questions based on filter
+    function renderQuestions() {
+      questionsContainer.innerHTML = '';
+
+      const filtered = QUESTIONS.filter(q => {
+        if (currentFilter === 'mcq') return q.type === 'mcq';
+        if (currentFilter === 'tf') return q.type === 'tf';
+        if (currentFilter === 'wrong') return answers[q.id] !== undefined && answers[q.id] !== q.ans;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        questionsContainer.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+            <div class="text-4xl mb-2">🎉</div>
+            <h3 class="text-lg font-bold text-slate-800">No questions in this view!</h3>
+            <p class="ar-text text-sm text-slate-500 mt-1">ارجع لقسم "الكل (139)" عشان تكمل الامتحان.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const topicColors = {
+        'X-ray': 'bg-cyan-50 text-cyan-700 border-cyan-200',
+        'Ultrasound': 'bg-sky-50 text-sky-700 border-sky-200',
+        'ECG': 'bg-rose-50 text-rose-700 border-rose-200',
+        'Defibrillator': 'bg-amber-50 text-amber-700 border-amber-200',
+        'Anesthesia': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Electrosurgery': 'bg-purple-50 text-purple-700 border-purple-200',
+        'Pulse Oximetry': 'bg-teal-50 text-teal-700 border-teal-200',
+        'Medical Equipment': 'bg-slate-100 text-slate-700 border-slate-200'
+      };
+
+      filtered.forEach((item) => {
+        const userAns = answers[item.id];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === item.ans;
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 fade-in transition-all';
+        card.id = `q-card-${item.id}`;
+
+        if (isAnswered) {
+          card.classList.add(isCorrect ? 'border-emerald-400' : 'border-rose-400');
+        }
+
+        const badgeTopicClass = topicColors[item.topic] || 'bg-slate-100 text-slate-700 border-slate-200';
+
+        // Question Header
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-cyan-300 text-xs font-extrabold">Q${item.id}</span>
+              <span class="px-2.5 py-0.5 rounded-lg border text-xs font-bold ${badgeTopicClass}">${item.topic}</span>
+              <span class="px-2 py-0.5 rounded-lg ${item.type === 'mcq' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700'} text-[11px] font-bold uppercase">${item.type === 'mcq' ? 'MCQ' : 'True / False'}</span>
+            </div>
+            ${isAnswered ? `
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isCorrect ? '✓ Correct' : '✗ Wrong'}
+              </span>
+            ` : ''}
+          </div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed mb-4">${item.q}</h3>
+        `;
+
+        // Options Grid
+        const optsContainer = document.createElement('div');
+        optsContainer.className = item.type === 'tf'
+          ? 'grid grid-cols-2 gap-2.5'
+          : 'grid grid-cols-1 gap-2.5';
+
+        item.opts.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn w-full text-left p-3 sm:p-3.5 rounded-xl border-2 text-sm font-medium flex items-start gap-3 cursor-pointer';
+
+          if (!isAnswered) {
+            btn.classList.add('border-slate-200', 'bg-white', 'text-slate-800');
+          } else {
+            btn.disabled = true;
+            btn.classList.remove('cursor-pointer');
+            btn.classList.add('cursor-default');
+
+            if (idx === item.ans) {
+              btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'font-bold');
+            } else if (idx === userAns && userAns !== item.ans) {
+              btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'font-bold');
+            } else {
+              btn.classList.add('border-slate-100', 'bg-slate-50', 'text-slate-400');
+            }
+          }
+
+          const badgeText = item.type === 'tf' ? (idx === 0 ? 'T' : 'F') : labels[idx];
+          let badgeClass = 'bg-slate-100 text-slate-600';
+          if (isAnswered && idx === item.ans) badgeClass = 'bg-emerald-600 text-white';
+          if (isAnswered && idx === userAns && userAns !== item.ans) badgeClass = 'bg-rose-600 text-white';
+
+          btn.innerHTML = `
+            <span class="w-6 h-6 rounded-lg ${badgeClass} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${badgeText}</span>
+            <span class="flex-1 leading-snug">${optText}</span>
+          `;
+
+          if (!isAnswered) {
+            btn.addEventListener('click', () => handleAnswer(item.id, idx));
+          }
+
+          optsContainer.appendChild(btn);
+        });
+
+        card.innerHTML = headerHtml;
+        card.appendChild(optsContainer);
+
+        // Simplified Arabic Explanation (shown immediately after answering)
+        if (isAnswered) {
+          const expBox = document.createElement('div');
+          expBox.className = `mt-4 p-3.5 rounded-xl border ar-text exp-reveal ${isCorrect ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-cyan-50/80 border-cyan-200 text-slate-900'}`;
+          expBox.innerHTML = `
+            <div class="flex items-center gap-1.5 text-xs font-bold mb-1 ${isCorrect ? 'text-emerald-700' : 'text-cyan-800'}">
+              <span>💡</span>
+              <span>توضيح مبسط:</span>
+            </div>
+            <p class="text-sm font-medium leading-relaxed">${item.exp}</p>
+          `;
+          card.appendChild(expBox);
+        }
+
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    // Handle Answer Click
+    function handleAnswer(qId, selectedIdx) {
+      if (answers[qId] !== undefined) return; // Lock immediately
+      answers[qId] = selectedIdx;
+      updateStats();
+
+      // Re-render just this card or the view
+      const item = QUESTIONS.find(q => q.id === qId);
+      const oldCard = document.getElementById(`q-card-${qId}`);
+      if (oldCard && currentFilter !== 'wrong') {
+        const tempFilter = currentFilter;
+        // Efficiently update single card by re-rendering only that card
+        const scrollY = window.scrollY;
+        renderQuestions();
+        window.scrollTo(0, scrollY);
+      } else {
+        renderQuestions();
+      }
+    }
+
+    // Update Sticky Stats & Results Panel
+    function updateStats() {
+      const total = QUESTIONS.length;
+      let answeredCount = 0;
+      let rightCount = 0;
+      let wrongCount = 0;
+
+      QUESTIONS.forEach(q => {
+        if (answers[q.id] !== undefined) {
+          answeredCount++;
+          if (answers[q.id] === q.ans) rightCount++;
+          else wrongCount++;
+        }
+      });
+
+      const percent = answeredCount === 0 ? 0 : Math.round((rightCount / answeredCount) * 100);
+      const progress = Math.round((answeredCount / total) * 100);
+
+      statAnswered.textContent = answeredCount;
+      statTotal.textContent = total;
+      statPercent.textContent = `${percent}%`;
+      statRight.textContent = rightCount;
+      statWrong.textContent = wrongCount;
+      // Update Results Panel + Circular Progress Ring
+      const overallPercent = Math.round((rightCount / total) * 100);
+      resPercent.textContent = `${overallPercent}%`;
+      resRight.textContent = rightCount;
+      resWrong.textContent = wrongCount;
+      resUnanswered.textContent = total - answeredCount;
+
+      const ringCircle = document.getElementById('res-ring-circle');
+      if (ringCircle) {
+        const circumference = 2 * Math.PI * 52; // 326.73
+        const offset = circumference - (overallPercent / 100) * circumference;
+        ringCircle.style.strokeDashoffset = offset;
+        ringCircle.style.stroke = overallPercent >= 75 ? '#10b981' : (overallPercent >= 50 ? '#00b4d8' : '#f43f5e');
+      }
+
+      if (answeredCount === 0) {
+        resultsStatusBadge.textContent = 'لسه ما بدأتش الامتحان — شد حيلك يا هندسة!';
+      } else if (overallPercent >= 85) {
+        resultsStatusBadge.textContent = 'ممتاز جداً يا هندسة! مستوى عالمي 🏆';
+      } else if (overallPercent >= 70) {
+        resultsStatusBadge.textContent = 'شغل عالي! كمّل وراجع الغلطات البسيطة 💪';
+      } else if (overallPercent >= 50) {
+        resultsStatusBadge.textContent = 'ناجح 👍 راجع الأخطاء وهتجيب درجة أعلى بكتير!';
+      } else {
+        resultsStatusBadge.textContent = 'محتاج مراجعة تاني — افتح "Review Mistakes" وجرّب تاني ❤️';
+      }
+
+      if (answeredCount === total) {
+        resultsPanel.classList.remove('hidden');
+      }
+    }
+
+    // Filter Tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentFilter = tab.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach(t => {
+          t.classList.remove('bg-[#00b4d8]', 'text-slate-950');
+          if (t.dataset.filter !== 'wrong') {
+            t.classList.add('bg-slate-800', 'text-slate-300');
+          }
+        });
+        tab.classList.remove('bg-slate-800', 'text-slate-300');
+        tab.classList.add('bg-[#00b4d8]', 'text-slate-950');
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Show Results Summary button
+    document.getElementById('show-results-btn').addEventListener('click', () => {
+      resultsPanel.classList.remove('hidden');
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Review Wrong Answers button
+    document.getElementById('review-wrong-btn').addEventListener('click', () => {
+      const wrongCount = QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans).length;
+      if (wrongCount === 0) return;
+      currentFilter = 'wrong';
+      document.querySelectorAll('.filter-tab').forEach(t => {
+        t.classList.remove('bg-[#00b4d8]', 'text-slate-950');
+        if (t.dataset.filter !== 'wrong') t.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      tabWrong.classList.add('bg-[#00b4d8]', 'text-slate-950');
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Reset Modal Handlers
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', resetExam);
+    document.getElementById('retake-btn').addEventListener('click', resetExam);
+
+    function resetExam() {
+      answers = {};
+      currentFilter = 'all';
+      resetModal.classList.add('hidden');
+      resultsPanel.classList.add('hidden');
+      document.querySelectorAll('.filter-tab').forEach(t => {
+        t.classList.remove('bg-[#00b4d8]', 'text-slate-950');
+        if (t.dataset.filter !== 'wrong') t.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      document.querySelector('.filter-tab[data-filter="all"]').classList.remove('bg-slate-800', 'text-slate-300');
+      document.querySelector('.filter-tab[data-filter="all"]').classList.add('bg-[#00b4d8]', 'text-slate-950');
+      updateStats();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
